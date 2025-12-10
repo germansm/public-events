@@ -1,0 +1,21 @@
+services:
+  apiServer:
+    image: public-events:local
+    ports:
+      - "8888:8080"
+  
+  db:
+    image: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+  
+  # storage:
+  #   image: minio/minio
+  #   command: minio server /data
+  #   volumes:
+  #     - storage_data:/tmp
+  #   restart: always
+  #   environment:
+  #     MINIO_ACCESS_KEY: accessKey
+  #     MINIO_SECRET_KEY: secretKey

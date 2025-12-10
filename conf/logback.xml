@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.out</target>
+        <encoder>
+            <pattern>[%date{ISO8601}] [%level] [%logger] [%marker] [%thread] - %msg MDC: {%mdc}%n</pattern>
+        </encoder>
+    </appender>
+
+
+    <logger name="org.apache.pekko" level="ERROR"/>
+    <logger name="com.typesafe" level="ERROR"/>
+    <logger name="org.apache.pekko.actor.typed.ActorSystem" level="INFO"/>
+    <logger name="org.apache.pekko.management.cluster.bootstrap.ClusterBootstrap" level="INFO"/>
+    <logger name="org.apache.pekko.cluster.singleton.ClusterSingletonManager" level="INFO"/>
+    <logger name="org.apache.pekko.cluster.Cluster" level="INFO"/>
+
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

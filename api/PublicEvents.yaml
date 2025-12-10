@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: Public Events API
+  version: "1.0.0"
+servers:
+  - url: http://127.0.0.1:8080
+  - url: http://127.0.0.2:8080
+  - url: http://127.0.0.3:8080
+  - url: http://127.0.0.1:8888
+  - url: http://127.0.0.1:9999
+
+paths:
+  /stats:
+    get:
+      description: Retrieve Shards Allocation by Node
+      responses:
+        "200":
+          description: Shards by Node List
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    Shards:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          Entities:
+                            type: integer
+                          shardId:
+                            type: string
+                    Address:
+                      type: string
+      tags:
+        - Info
+  /status:
+    get:
+      description: Retrieve Events Allocation by Shard
+      responses:
+        "200":
+          description: Entities by Shard List
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    entityIds:
+                      type: array
+                      items:
+                        type: string
+                    shardId:
+                      type: string
+      tags:
+        - Info
+
+  /upcomingEvents:
+    get:
+      description: Retrieve Events Allocation by Shard
+      responses:
+        "200":
+          description: Upcoming Events List
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  program:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date:
+                          type: string
+                        location:
+                          type: string
+                        name:
+                          type: string
+                        price:
+                          type: number
+                        stock:
+                          type: integer
+                  timeStamp:
+                    type: string
+      tags:
+        - App
+
+  /ticketsStock:
+    get:
+      description: Query the available stock for the indicated event
+      parameters:      
+      - name: event
+        in: query
+        examples:
+          MONTREAL:
+              value: REACTIVE SUMMIT
+          CÁDIZ:
+              value: LAMBDA WORLD              
+          LYON:
+              value: SCALA.IO              
+          SAN FRANCISCO:
+              value: SCALE BY THE BAY              
+          LONDON:
+              value: SCALA EXCHANGE             
+          BOGOTÁ:
+              value: FUNCTIONAL CITY
+          PAIPA:
+              value: SCALA RUANA 
+
+        schema:
+          type: string
+
+      responses:
+        "200":
+          description: Event Stock
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stock:
+                    type: integer
+                  timeStamp:
+                    type: string
+        "418":
+          description: No Available Event
+      tags:
+        - App
+
+  /reserveTickets:
+    post:
+      description: Request a reservation for the indicated event
+      parameters:      
+      - name: event
+        in: query
+        examples:
+          MONTREAL:
+              value: REACTIVE SUMMIT
+          CÁDIZ:
+              value: LAMBDA WORLD              
+          LYON:
+              value: SCALA.IO              
+          SAN FRANCISCO:
+              value: SCALE BY THE BAY              
+          LONDON:
+              value: SCALA EXCHANGE             
+          BOGOTÁ:
+              value: FUNCTIONAL CITY
+          PAIPA:
+              value: SCALA RUANA 
+
+        schema:
+          type: string
+
+      - name: seats
+        in: query
+        example: 1
+        schema:
+          type: integer          
+          minimum: 1
+          maximum: 1000
+
+      responses:
+        "200":
+          description: Event Stock
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservationID:
+                    type: integer
+                  timeStamp:
+                    type: string
+        "418":
+          description: No Available Event
+        "420":
+          description: Not enough seats
+      tags:
+        - App
